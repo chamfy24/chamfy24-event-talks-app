@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2026</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .filter-container {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        #category-filter {
+            padding: 0.5rem;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .schedule-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .schedule-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .schedule-item.break {
+            background-color: #e9ecef;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .schedule-item.break.lunch {
+            background-color: #d4edda; /* A light green for the lunch break */
+        }
+
+
+        .schedule-item h2 {
+            margin-top: 0;
+            color: #007bff;
+        }
+
+        .time {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .speakers {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .categories {
+            margin-top: 1rem;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.9em;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks 2026</h1>
+        <p>A 1-Day Virtual Event</p>
+    </header>
+    <main>
+        <div class="filter-container">
+            <label for="category-filter">Filter by category:</label>
+            <input type="text" id="category-filter" placeholder="e.g., AI, Web Development">
+        </div>
+        <div id="schedule-container"></div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const talks = [
+              {
+                "title": "The Future of Artificial Intelligence",
+                "speakers": ["Dr. Evelyn Reed"],
+                "categories": ["AI", "Machine Learning"],
+                "description": "A deep dive into the latest advancements in AI and their potential impact on society.",
+                "startTime": "10:00 AM",
+                "endTime": "11:00 AM"
+              },
+              {
+                "title": "Quantum Computing: A New Paradigm",
+                "speakers": ["Prof. Kenji Tanaka"],
+                "categories": ["Quantum Computing", "Physics"],
+                "description": "An introduction to the principles of quantum computing and its potential to solve complex problems.",
+                "startTime": "11:10 AM",
+                "endTime": "12:10 PM"
+              },
+              {
+                "title": "The Rise of Serverless Architectures",
+                "speakers": ["Dr. Maria Petrova", "John Doe"],
+                "categories": ["Cloud Computing", "Web Development"],
+                "description": "Exploring the benefits and challenges of building applications with serverless technologies.",
+                "startTime": "12:20 PM",
+                "endTime": "01:20 PM"
+              },
+              {
+                "title": "Cybersecurity in a Connected World",
+                "speakers": ["Dr. Ben Carter"],
+                "categories": ["Cybersecurity", "Networking"],
+                "description": "A look at the evolving landscape of cybersecurity threats and how to protect against them.",
+                "startTime": "02:20 PM",
+                "endTime": "03:20 PM"
+              },
+              {
+                "title": "The Ethics of Genetic Engineering",
+                "speakers": ["Dr. Lena Hanson", "Dr. Samuel Green"],
+                "categories": ["Biotechnology", "Ethics"],
+                "description": "A discussion on the ethical implications of CRISPR and other gene-editing technologies.",
+                "startTime": "03:30 PM",
+                "endTime": "04:30 PM"
+              },
+              {
+                "title": "Next-Generation User Interfaces",
+                "speakers": ["Alice Johnson"],
+                "categories": ["UI/UX", "Web Development"],
+                "description": "Exploring the future of user interface design, including voice and gesture-based interactions.",
+                "startTime": "04:40 PM",
+                "endTime": "05:40 PM"
+              }
+            ];
+
+            const scheduleContainer = document.getElementById('schedule-container');
+            const categoryFilter = document.getElementById('category-filter');
+
+            const scheduleWithBreaks = [
+                talks[0],
+                { title: 'Transition', startTime: '11:00 AM', endTime: '11:10 AM', isBreak: true },
+                talks[1],
+                { title: 'Transition', startTime: '12:10 PM', endTime: '12:20 PM', isBreak: true },
+                talks[2],
+                { title: 'Lunch Break', startTime: '01:20 PM', endTime: '02:20 PM', isBreak: true, isLunch: true },
+                talks[3],
+                { title: 'Transition', startTime: '03:20 PM', endTime: '03:30 PM', isBreak: true },
+                talks[4],
+                { title: 'Transition', startTime: '04:30 PM', endTime: '04:40 AM', isBreak: true },
+                talks[5]
+            ];
+
+            function renderSchedule(filter = '') {
+                scheduleContainer.innerHTML = '';
+                const lowerCaseFilter = filter.toLowerCase();
+
+                scheduleWithBreaks.forEach(item => {
+                    if (item.isBreak) {
+                        if (!filter) { // Only show breaks when not filtering
+                            const breakElement = document.createElement('div');
+                            breakElement.className = 'schedule-item break';
+                            if (item.isLunch) {
+                              breakElement.classList.add('lunch');
+                            }
+                            breakElement.innerHTML = `
+                                <p class="time">${item.startTime} - ${item.endTime}</p>
+                                <h3>${item.title}</h3>
+                            `;
+                            scheduleContainer.appendChild(breakElement);
+                        }
+                    } else {
+                        const hasCategory = item.categories.some(cat => cat.toLowerCase().includes(lowerCaseFilter));
+                        if (filter === '' || hasCategory) {
+                            const talkElement = document.createElement('div');
+                            talkElement.className = 'schedule-item';
+                            talkElement.innerHTML = `
+                                <p class="time">${item.startTime} - ${item.endTime}</p>
+                                <h2>${item.title}</h2>
+                                <p class="speakers">By: ${item.speakers.join(', ')}</p>
+                                <p>${item.description}</p>
+                                <div class="categories">
+                                    ${item.categories.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                                </div>
+                            `;
+                            scheduleContainer.appendChild(talkElement);
+                        }
+                    }
+                });
+            }
+
+            categoryFilter.addEventListener('input', (e) => {
+                renderSchedule(e.target.value);
+            });
+
+            renderSchedule();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+# Node
+node_modules/
+.env
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.ptr
+
+# Directory for instrumented libs collected in coverage
+.nyc_output/
+.gemini/
+
+# Build results
+dist/
+build/
+.next/
+out/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.c9/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Misc
+*.swp
+*.bak
+*.swo
+*~
+.editorconfig
+.prettierrc
+.eslintignore
+.cache/
+.bytenode/
+.npm/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Maven
+target/
+
+# Gradle
+.gradle/
+build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+lib/
+lib64/
+Python.h
+*.egg-info/
+.coverage
+.tox/
+.mypy_cache/
+.pytest_cache/
+
+# Java
+*.class
+
+# C/C++
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+
+# Go
+*.exe
+*.test
+*.prof
+
+# Ruby
+*.gem
+*.rbc
+/config/database.yml
+
+# Rust
+/target/
+
+# Dotnet
+[Bb]in/
+[Oo]bj/
+
+# OSX specific files
+.DS_Store
+.Trashes
+._*
+
+# Windows specific files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+# Linux specific files
+*~
+
+# Gemini CLI
+.gemini/
+.gemini-templates/
+.gemini-internal/
+.gemini-logs/
+.gemini-artifacts/
+.gemini-debug/
+.gemini-tmp/
+.gemini-workspace/
